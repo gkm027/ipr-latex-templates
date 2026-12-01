@@ -1,0 +1,50 @@
+\chapter{Introduction}
+\label{ch:introduction}
+
+\section{Context}
+
+\ac{iter} is an international fusion experiment under construction in Cadarache,
+France. Its goal is to demonstrate the \emph{scientific and technological
+feasibility of fusion power}~\cite{iter}: a fusion gain
+$Q = P_\text{fus}/P_\text{aux} \geq 10$, with a fusion power of about
+\SI{500}{\mega\watt} sustained for \SI{400}{\second}.
+
+\lipsum[5]
+
+\begin{notebox}
+  \textbf{Note.} This template is filled with placeholder text. Replace the
+  \texttt{\textbackslash lipsum} commands and dummy values with your own content.
+\end{notebox}
+
+\section{Motivation}
+
+\lipsum[6][1-6]
+
+\begin{itemize}
+  \item Equilibrium reconstruction is required at every control cycle
+    \begin{itemize}
+      \item Typical budget: well below \SI{1}{\milli\second}
+      \item High-fidelity solvers take hundreds of milliseconds
+    \end{itemize}
+  \item Machine-learning surrogates can bridge this gap
+  \item Physics constraints improve their robustness
+\end{itemize}
+
+\section{Objectives}
+
+\begin{enumerate}
+  \item Build a fast neural surrogate for equilibrium reconstruction.
+  \item Validate it against high-fidelity simulations:
+    \begin{enumerate}
+      \item accuracy on held-out discharges;
+      \item inference time below \SI{1}{\milli\second}.
+    \end{enumerate}
+  \item Integrate it into the plasma-control workflow.
+\end{enumerate}
+
+\section{Structure of the report}
+
+Chapter~\ref{ch:background} reviews the physics of tokamak equilibria.
+Chapter~\ref{ch:methodology} describes the surrogate model and its training,
+Chapter~\ref{ch:results} presents the results and Chapter~\ref{ch:conclusion}
+concludes.

@@ -1,0 +1,224 @@
+% ===============================================================
+%  IPR report style (book class) + shared IPR brand (../common)
+% ===============================================================
+
+% ---------------------------------------------------------------
+% Page geometry (two-sided: wider inner margin for binding).
+% 150 mm text width at 12pt gives ~70 characters per line.
+% ---------------------------------------------------------------
+\usepackage[a4paper, top=30mm, bottom=30mm, inner=32mm, outer=28mm,
+            headheight=27pt, headsep=7mm, footskip=13mm]{geometry}
+\usepackage{emptypage}  % pages left blank by \cleardoublepage stay empty
+
+% ---------------------------------------------------------------
+% Brand: colours, fonts (Fira Sans Book / Fira Math), Hindi font,
+% accents, siunitx/pgfplots setup and the logo path
+% ---------------------------------------------------------------
+\usepackage{xcolor}
+\usepackage{fontspec}
+\input{../common/ipr-brand}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.15}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\raggedbottom  % book class defaults to \flushbottom, which fights \parskip
+\AtBeginDocument{\color{iprdark}}
+
+% ---------------------------------------------------------------
+% Build variants (set by print.tex / showcase.tex)
+% ---------------------------------------------------------------
+% Print: no full-bleed decoration (title-page gradient, bottom-edge line),
+% which office printers cannot print to the page edge
+\newif\ifiprprint
+\ifdefined\iprprintmode \iprprinttrue \fi
+% Showcase: dummy text for the example chapters in examples/
+\ifdefined\iprshowcase
+  \usepackage[auto-lang=false]{lipsum}
+\fi
+
+% ---------------------------------------------------------------
+% General packages
+% ---------------------------------------------------------------
+\usepackage{tabularx}
+\usepackage{eso-pic}
+\usepackage{enumitem}
+\usepackage{csquotes}
+
+% Lists: orange bullets, blue numbers (as on the slides)
+\setlist{itemsep=0.2em, topsep=0.3em}
+\setlist[itemize,1]{label=\textcolor{iprorange}{\textbullet}}
+\setlist[itemize,2]{label=\textcolor{iprorange}{\textendash}}
+\setlist[enumerate,1]{label=\textcolor{iprblue}{\arabic*.}}
+\setlist[enumerate,2]{label=\textcolor{iprblue}{\alph*)}}
+\setlist[description]{font=\color{iprblue}\bfseries, leftmargin=5.5em,
+                      labelwidth=4.5em, labelsep=1em, align=left}
+
+% ---------------------------------------------------------------
+% Abbreviations (acro): define them in frontmatter/acronyms.tex, write
+% \ac{iter} in the text (spelled out on first use), and the list in
+% frontmatter/abbreviations.tex is generated automatically
+% ---------------------------------------------------------------
+\usepackage{acro}
+\acsetup{
+  make-links      = true,
+  list/template   = description,
+  list/heading    = none,
+  list/sort       = true,
+}
+
+% ---------------------------------------------------------------
+% Chapter and section headings
+% ---------------------------------------------------------------
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\color{iprblue}\raggedright}
+  {\color{iprorangetext}\large\addfontfeatures{LetterSpace=8}%
+   \MakeUppercase{\chaptertitlename}\ \thechapter}
+  {0.3em}
+  {\fontsize{28pt}{33pt}\selectfont}
+  [\vspace{0.6em}\iprgradientrule{\linewidth}]
+\titleformat{name=\chapter, numberless}[display]
+  {\color{iprblue}\raggedright}
+  {}
+  {0pt}
+  {\fontsize{28pt}{33pt}\selectfont}
+  [\vspace{0.6em}\iprgradientrule{\linewidth}]
+\titlespacing*{\chapter}{0pt}{10pt}{28pt}
+
+\titleformat{\section}
+  {\Large\color{iprblue}}{\textcolor{iprorangetext}{\thesection}}{0.8em}{}
+\titleformat{\subsection}
+  {\large\color{iprblue}}{\textcolor{iprorangetext}{\thesubsection}}{0.8em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{iprdark}}{\thesubsubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.5em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.3em}
+
+% Table of contents
+\usepackage{titletoc}
+\titlecontents{chapter}[1.8em]
+  {\addvspace{0.9em}\color{iprblue}\bfseries}
+  {\contentslabel[\textcolor{iprorangetext}{\thecontentslabel}]{1.8em}}
+  {\hspace*{-1.8em}}
+  {\hfill\contentspage}
+\titlecontents{section}[4.2em]
+  {}
+  {\contentslabel[\textcolor{iprorangetext}{\thecontentslabel}]{2.4em}}
+  {}
+  {\titlerule*[0.6pc]{\textcolor{iprdark!35}{.}}\contentspage}
+\titlecontents{subsection}[7.2em]
+  {\small}
+  {\contentslabel{3em}}
+  {}
+  {\titlerule*[0.6pc]{\textcolor{iprdark!35}{.}}\contentspage}
+
+% ---------------------------------------------------------------
+% Header / footer
+% ---------------------------------------------------------------
+\usepackage{fancyhdr}
+\newcommand{\iprheadrule}{%
+  \hbox to\headwidth{\tikz\shade[shading=iprtitlebar] (0,0) rectangle (\headwidth,1pt);}%
+  \vskip-1pt}
+% Two-sided layout (E = even/left page, O = odd/right page):
+%   header: chapter on even pages, section on odd pages (outer edge),
+%           IPR logo at the inner edge
+%   footer: page number at the outer edge, author | title at the inner edge
+\newcommand{\iprfooterinfo}{\footnotesize\color{iprdark!60}%
+  \reportauthor\hspace{0.5em}\textcolor{iprorange}{|}\hspace{0.5em}\reportshorttitle}
+\newcommand{\iprheaderlogo}{%
+  \raisebox{-0.35ex}{\includegraphics[height=2.4ex]{ipr_logo}}}
+\fancypagestyle{ipr}{%
+  \fancyhf{}%
+  \fancyhead[LE]{\small\color{iprdark!70}\nouppercase{\leftmark}}%
+  \fancyhead[RO]{\small\color{iprdark!70}\nouppercase{\rightmark}}%
+  \fancyhead[RE,LO]{\iprheaderlogo}%
+  \fancyfoot[LE,RO]{\small\color{iprblue}\thepage}%
+  \fancyfoot[RE,LO]{\iprfooterinfo}%
+  \renewcommand{\headrule}{\iprheadrule}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+% Chapter opening pages: footer only
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[LE,RO]{\small\color{iprblue}\thepage}%
+  \fancyfoot[RE,LO]{\iprfooterinfo}%
+  \renewcommand{\headrule}{}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+% Header marks: orange number + title. Numbers only in the main matter
+% (front/back-matter chapters are unnumbered in the book class).
+\makeatletter
+\renewcommand{\chaptermark}[1]{\markboth{%
+  \if@mainmatter\textcolor{iprorangetext}{\thechapter}\quad\fi #1}{%
+  \if@mainmatter\textcolor{iprorangetext}{\thechapter}\quad\fi #1}}
+\renewcommand{\sectionmark}[1]{\markright{%
+  \ifnum\c@secnumdepth>\z@\textcolor{iprorangetext}{\thesection}\quad\fi #1}}
+\makeatother
+
+% Blue line along the bottom edge of every page (off on the title page,
+% on blank pages and in print mode)
+\newif\ifiprbottomline \iprbottomlinetrue
+\AddToShipoutPictureBG{%
+  \ifiprprint\else\ifiprbottomline
+    \AtPageLowerLeft{\color{iprblue}\rule{\paperwidth}{2pt}}%
+  \fi\fi}
+% ...and off on the blank pages \cleardoublepage inserts before a chapter
+\makeatletter
+\renewcommand{\cleardoublepage}{%
+  \clearpage
+  \if@twoside\ifodd\c@page\else
+    \begingroup\iprbottomlinefalse
+      \hbox{}\thispagestyle{empty}\newpage
+    \endgroup
+  \fi\fi}
+\makeatother
+
+% ---------------------------------------------------------------
+% Boxes (styled like the slide blocks)
+% ---------------------------------------------------------------
+\usepackage[most]{tcolorbox}
+\tcbset{
+  iprbase/.style={
+    enhanced, breakable, arc=1.5pt, boxrule=0pt, frame hidden,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    fonttitle=\bfseries, coltitle=white, colback=iprlight,
+    before skip=0.9em, after skip=0.9em},
+}
+% \begin{keybox}{Title} ... \end{keybox}  -- blue title band
+\newtcolorbox{keybox}[1]{iprbase, colbacktitle=iprblue, title={#1}}
+% \begin{alertbox}{Title} ... \end{alertbox} -- orange title band
+\newtcolorbox{alertbox}[1]{iprbase, colbacktitle=iprorangetext,
+  colback=iprorange!8, title={#1}}
+% \begin{notebox} ... \end{notebox} -- untitled, orange bar on the left
+\newtcolorbox{notebox}{iprbase, colback=iprlight,
+  borderline west={2.5pt}{0pt}{iprorange}}
+% Numbered definitions: \begin{definition}{Title}{label} ... \end{definition}
+% (cross-reference with \ref{def:label})
+\newtcbtheorem[number within=chapter]{definition}{Definition}{%
+  iprbase, colbacktitle=iprdarkblue, separator sign={\ --}}{def}
+
+% ---------------------------------------------------------------
+% Floats and captions
+% ---------------------------------------------------------------
+\usepackage{caption}
+\DeclareCaptionFont{iprblue}{\color{iprblue}}
+\captionsetup{font=small, labelfont={bf,iprblue}, labelsep=period,
+              margin=0.05\linewidth}
+\usepackage[font=small, labelfont={bf,iprblue}]{subcaption}
+
+% ---------------------------------------------------------------
+% Bibliography
+% ---------------------------------------------------------------
+% backend=bibtex until biber works on this machine; then switch to
+% backend=biber, sorting=none (citation order)
+\usepackage[backend=bibtex, style=numeric]{biblatex}
+\addbibresource{bib/references.bib}
+
+% ---------------------------------------------------------------
+% Hyperlinks (load last)
+% ---------------------------------------------------------------
+\usepackage[colorlinks=true, linkcolor=iprblue, citecolor=iprorangetext,
+            urlcolor=iprblue, bookmarksnumbered=true]{hyperref}
+\AtBeginDocument{\hypersetup{pdftitle={\reporttitle}, pdfauthor={\reportauthor}}}

@@ -1,0 +1,58 @@
+% ---------------------------------------------------------------
+% Title page: peach-to-white gradient (not in print mode), IPR name +
+% logo top right, DAE + HBNI logos bottom left, ITER logo bottom right
+% ---------------------------------------------------------------
+\begin{titlepage}
+  \iprbottomlinefalse
+  \ifiprprint\else
+    \AddToShipoutPictureBG*{%
+      \AtPageLowerLeft{%
+        \tikz\shade[left color=iprpeach, right color=white]
+          (0,0) rectangle (\paperwidth,\paperheight);}}%
+  \fi
+  \AddToShipoutPictureFG*{%
+    \AtPageLowerLeft{%
+      \begin{tikzpicture}[x=1mm, y=1mm]
+        \useasboundingbox (0,0) rectangle (210,297);
+        \node[anchor=south west, inner sep=0pt] at (22,18)
+          {\includegraphics[height=17mm]{dae}\hspace{5mm}%
+           \includegraphics[height=17mm]{hbni_logo}};
+        \node[anchor=south east, inner sep=0pt] at (188,18)
+          {\includegraphics[height=17mm]{iter_logo}};
+      \end{tikzpicture}}}%
+  \newgeometry{top=20mm, bottom=45mm, left=22mm, right=22mm}
+  \color{iprdark}
+
+  % Institute name (Hindi + English) and logo
+  \hfill
+  $\vcenter{\hbox{\iprinstitutename{\Large}}}$%
+  \hspace{1em}%
+  $\vcenter{\hbox{\includegraphics[height=26mm]{ipr_logo}}}$
+
+  \vspace*{\fill}
+
+  {\color{iprorangetext}\large\addfontfeatures{LetterSpace=8}\MakeUppercase{\reportsubtitle}\par}
+  \vspace{0.8em}
+  {\color{iprblue}\fontsize{32pt}{38pt}\selectfont\reporttitle\par}
+  \vspace{1.2em}
+  \iprgradientrule[1.5pt]{\linewidth}
+  \vspace{1.5em}
+
+  {\Large \reportauthor\par}
+  \vspace{0.2em}
+  {\href{mailto:\reportemail}{\textcolor{iprblue}{\texttt{\reportemail}}}\par}
+  \vspace{1.5em}
+
+  \begin{tabular}{@{}l@{\hspace{1.5em}}l@{}}
+    \textcolor{iprblue}{Supervisors} & \begin{tabular}[t]{@{}l@{}}\reportsupervisors\end{tabular} \\[1.6em]
+    \textcolor{iprblue}{Period}      & \reportperiod \\[0.4em]
+    \textcolor{iprblue}{Submitted}   & \reportdate
+  \end{tabular}
+
+  \vspace{1.5em}
+  {\small \reportinstitute\par}
+
+  \vspace*{\fill}
+  \restoregeometry
+\end{titlepage}
+\iprbottomlinetrue

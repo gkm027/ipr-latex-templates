@@ -1,0 +1,62 @@
+\section{Results}
+
+\begin{frame}{Training convergence}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.8\textwidth, height=0.55\textheight,
+      xlabel={Epoch}, ylabel={Loss $\mathcal{L}$},
+      ymode=log, xmin=0, xmax=200, grid=major,
+      legend pos=north east,
+    ]
+      \addplot+[no marks, domain=0:200, samples=100] {0.8*exp(-x/30) + 0.004};
+      \addlegendentry{Training}
+      \addplot+[no marks, domain=0:200, samples=100] {0.9*exp(-x/35) + 0.007 + 0.00002*x};
+      \addlegendentry{Validation}
+    \end{axis}
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Accuracy}
+  \begin{table}
+    \centering
+    \begin{tabular}{l S[table-format=1.3] S[table-format=1.3] S[table-format=3.1]}
+      \toprule
+      Model & {RMSE $\psi$} & {$R^2$} & {Time (\si{\milli\second})} \\
+      \midrule
+      Free-boundary solver & {--}  & {--}  & 850.0 \\
+      Linear regression    & 0.142 & 0.871 & 0.1 \\
+      MLP                  & 0.031 & 0.989 & 0.4 \\
+      \alert{MLP + physics loss} & \color{iprorangetext} 0.018 & \color{iprorangetext} 0.996 & 0.4 \\
+      \bottomrule
+    \end{tabular}
+    \caption{Dummy comparison of surrogate models on the test set.}
+  \end{table}
+\end{frame}
+
+\begin{frame}{Reconstructed equilibria}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{example-image-a}\\[0.3em]
+      {\scriptsize (a) Reference flux surfaces}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{example-image-b}\\[0.3em]
+      {\scriptsize (b) Surrogate prediction}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Figure}
+  \centering
+  % Replace the placeholder with:
+  % \includegraphics[width=0.7\textwidth]{my_figure}
+  \begin{tikzpicture}
+    \draw[iprblue, dashed, line width=0.8pt, rounded corners=4pt, fill=iprlight]
+      (0,0) rectangle (0.6\textwidth,4cm);
+    \node[text=iprdark!70] at (0.3\textwidth,2cm)
+      {Place figures in \texttt{figures/}};
+  \end{tikzpicture}
+\end{frame}

@@ -1,0 +1,179 @@
+% ===============================================================
+%  IPR slides: metropolis theme + shared IPR brand (../common)
+% ===============================================================
+\usetheme[progressbar=frametitle, numbering=fraction, block=fill]{metropolis}
+\usefonttheme{professionalfonts}  % let unicode-math (Fira Math) handle maths
+\setbeamertemplate{caption}[numbered]
+
+% Colours, fonts (Fira Sans Book + Fira Math), Hindi font, accents,
+% siunitx/pgfplots setup and the logo path
+\input{../common/ipr-brand}
+\pgfplotsset{every axis/.append style={font=\scriptsize}}
+% Metropolis sets titles in bold, meant as one weight above the body text.
+% With Book as the body weight that is Medium (the report keeps SemiBold).
+\setsansfont{Fira Sans Book}[
+  BoldFont       = {Fira Sans Medium},
+  ItalicFont     = {Fira Sans Book Italic},
+  BoldItalicFont = {Fira Sans Medium Italic}]
+
+% ---------------------------------------------------------------
+% Colours
+% ---------------------------------------------------------------
+\setbeamercolor{normal text}{fg=iprdark, bg=white}
+\setbeamercolor{frametitle}{fg=white, bg=}  % bar is painted by the iprtitlebar shading
+\setbeamercolor{structure}{fg=iprblue}
+\setbeamercolor{alerted text}{fg=iprorangetext}
+\setbeamercolor{example text}{fg=iprblue}
+% Progress bars (frame title, title page, section page)
+\setbeamercolor{progress bar}{fg=iprorange, bg=iprpeach}
+% Title & section pages
+\setbeamercolor{title}{fg=iprblue}
+\setbeamercolor{subtitle}{fg=iprdark}
+\setbeamercolor{section title}{fg=iprblue}
+% Standout ("Thank you") frames
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{palette primary}{fg=white, bg=iprblue}
+% Blocks
+\setbeamercolor{block title}{fg=white, bg=iprblue}
+\setbeamercolor{block body}{fg=iprdark, bg=iprlight}
+\setbeamercolor{block title alerted}{fg=white, bg=iprorangetext}
+\setbeamercolor{block body alerted}{fg=iprdark, bg=iprorange!10}
+\setbeamercolor{block title example}{fg=white, bg=iprdarkblue}
+\setbeamercolor{block body example}{fg=iprdark, bg=iprlight}
+% Lists
+\setbeamercolor{item}{fg=iprorange}
+\setbeamercolor{enumerate item}{fg=iprblue}
+% Bibliography
+\setbeamercolor{bibliography item}{fg=iprorangetext}
+\setbeamercolor{bibliography entry author}{fg=iprblue}
+\setbeamercolor{bibliography entry title}{fg=iprdark}
+\setbeamercolor{bibliography entry location}{fg=iprdark!70}
+\setbeamercolor{bibliography entry note}{fg=iprdark!70}
+% Captions
+\setbeamercolor{caption name}{fg=iprblue}
+\setbeamerfont{caption}{size=\small}
+
+% ---------------------------------------------------------------
+% Frame title: thin bar, blue with an orange end segment
+% ---------------------------------------------------------------
+\newsavebox{\iprframetitlebox}
+\makeatletter
+\setlength{\metropolis@frametitle@padding}{1.1ex}  % default 2.2ex
+% Redefines metropolis' own "plain" frametitle (same box, transparent
+% background) and paints the shading behind it. Overriding "plain" rather than
+% the frametitle template keeps metropolis' progress bar and appendix handling.
+\let\beamer@@tmpop@frametitle@plain\relax  % allow redefining metropolis' "plain"
+\defbeamertemplate{frametitle}{plain}{%
+  \nointerlineskip%
+  \setbox\iprframetitlebox=\vbox{%
+    \begin{beamercolorbox}[%
+        wd=\paperwidth, sep=0pt,%
+        leftskip=\metropolis@frametitle@padding,%
+        rightskip=\metropolis@frametitle@padding]{frametitle}%
+      \metropolis@frametitlestrut@start%
+      \insertframetitle%
+      \nolinebreak%
+      \metropolis@frametitlestrut@end%
+    \end{beamercolorbox}}%
+  % beamercolorbox shifts its contents left by the slide margin, so the
+  % shading is drawn from -leftmargin as an overlay (no effect on layout).
+  \hbox{%
+    \tikz[overlay, baseline=0pt]\shade[shading=iprtitlebar]
+      (-\beamer@leftmargin,-\dp\iprframetitlebox)
+      rectangle (\paperwidth-\beamer@leftmargin,\ht\iprframetitlebox);%
+    \box\iprframetitlebox}%
+}
+\setbeamertemplate{frametitle}[plain]
+\addtobeamertemplate{frametitle}{}{\usebeamertemplate*{progress bar in head/foot}}
+\makeatother
+\setbeamerfont{frametitle}{size=\normalsize}
+
+% No "i, ii, ..." suffix on frames continued with allowframebreaks
+\setbeamertemplate{frametitle continuation}{}
+
+% ---------------------------------------------------------------
+% Footer and page decoration
+% ---------------------------------------------------------------
+% Small logo + short author | short title on the left, frame number right
+\setbeamercolor{footline}{fg=iprdark!60}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamertemplate{frame footer}{%
+  \raisebox{-0.6ex}{\includegraphics[height=2.6ex]{ipr_logo}}\hspace{0.5em}%
+  \insertshortauthor\hspace{0.5em}\textcolor{iprorange}{|}\hspace{0.5em}\insertshorttitle}
+
+% Blue line along the bottom edge of every slide
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+    \fill[iprblue] (0,0) rectangle (\paperwidth,2pt);
+  \end{tikzpicture}%
+}
+
+% Section-divider slides: metropolis' default, without the bottom line
+\makeatletter
+\AtBeginSection{%
+  \ifbeamer@inframe
+    \sectionpage
+  \else
+    {\setbeamertemplate{background}{}%
+     \frame[plain,c,noframenumbering]{\sectionpage}}%
+  \fi
+}
+\makeatother
+
+% ---------------------------------------------------------------
+% Title page
+% ---------------------------------------------------------------
+% Institute name (Hindi + English) and IPR logo, top right
+\titlegraphic{\hfill
+  $\vcenter{\hbox{\iprinstitutename{\large}}}$%
+  \hspace{0.8em}%
+  $\vcenter{\hbox{\includegraphics[height=1.6cm]{ipr_logo}}}$}
+% metropolis' template plus \vss (no overfull warning) and room below
+\setbeamertemplate{title graphic}{%
+  \vbox to 0pt{\vspace*{1.2em}\inserttitlegraphic\vss}%
+  \nointerlineskip%
+  \vspace{1.2em}% keep the title clear of the logo + institute name
+}
+% Rule under the title: orange lead segment, then blue
+\setbeamertemplate{title separator}{\iprgradientrule[1.2pt]{\textwidth}}
+% Title-slide background: peach-to-white gradient (as in ipr_header.png),
+% DAE + HBNI logos bottom left, ITER logo bottom right. Use as
+%   {\setbeamertemplate{background}[iprtitle] \begin{frame}...\end{frame}}
+\defbeamertemplate{background}{iprtitle}{%
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+    \shade[left color=iprpeach, right color=white]
+      (0,0) rectangle (\paperwidth,\paperheight);
+    \node[anchor=south west, inner sep=0pt] at (0.6cm,0.4cm)
+      {\includegraphics[height=0.95cm]{dae}\hspace{0.3cm}%
+       \includegraphics[height=0.95cm]{hbni_logo}};
+    \node[anchor=south east, inner sep=0pt] at (\paperwidth-0.6cm,0.4cm)
+      {\includegraphics[height=0.95cm]{iter_logo}};
+  \end{tikzpicture}%
+}
+
+% Keep beamer's \appendix bookmark from triggering a hyperref warning
+\AtBeginDocument{\pdfstringdefDisableCommands{\def\translate#1{#1}}}
+
+% ---------------------------------------------------------------
+% Build variants (set by handout.tex / showcase.tex)
+% ---------------------------------------------------------------
+% Handout: 4 slides per landscape A4 page (overlays are already collapsed
+% by the beamer "handout" class option set in handout.tex)
+\ifdefined\iprhandout
+  \usepackage{pgfpages}
+  \pgfpagesuselayout{4 on 1}[a4paper, landscape, border shrink=4mm]
+\fi
+% Showcase: dummy text for the example slides in examples/
+\ifdefined\iprshowcase
+  \usepackage[auto-lang=false]{lipsum}
+\fi
+
+% ---------------------------------------------------------------
+% Bibliography
+% ---------------------------------------------------------------
+% backend=bibtex until biber works on this machine; then switch to
+% backend=biber, sorting=none (citation order)
+\usepackage[backend=bibtex, style=numeric]{biblatex}
+\addbibresource{bib/references.bib}

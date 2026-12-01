@@ -1,0 +1,71 @@
+% !TEX program = lualatex
+% Builds:  make            -> main.pdf      (your report: frontmatter/, chapters/, appendices/)
+%          make print      -> print.pdf     (no full-bleed decoration, for printers)
+%          make showcase   -> showcase.pdf  (example report, from examples/)
+\documentclass[12pt, a4paper, twoside, openright]{book}
+% twoside + openright: chapters start on right-hand (odd) pages, margins and
+% headers are mirrored. For screen-only reading use [oneside, openany].
+
+% ---------------------------------------------------------------
+% Report information (title page, certificate, header and footer)
+% ---------------------------------------------------------------
+\newcommand{\reporttitle}{Neural Surrogate Model for ITER}
+\newcommand{\reportshorttitle}{ITER Internship Report}
+\newcommand{\reportsubtitle}{6-Months Internship Report}
+\newcommand{\reportauthor}{Firstname Lastname}
+\newcommand{\reportemail}{firstname.lastname@ipr.res.in}
+\newcommand{\supervisorone}{Dr.~Supervisor One}
+\newcommand{\supervisoroneaffil}{Institute for Plasma Research}
+\newcommand{\supervisortwo}{Dr.~Supervisor Two}
+\newcommand{\supervisortwoaffil}{ITER Organization}
+\newcommand{\reportsupervisors}{%
+  \supervisorone\ (IPR) \\ \supervisortwo\ (\supervisortwoaffil)}
+\newcommand{\reportperiod}{June 2026 -- November 2026}
+\newcommand{\reportinstitute}{Institute for Plasma Research, Gandhinagar, India}
+\newcommand{\reportplace}{Gandhinagar}
+\newcommand{\reportdate}{\today}
+
+\input{styles/preamble}
+\input{frontmatter/acronyms}
+
+% Content: your files, or the examples/ copies for the showcase build
+\ifdefined\iprshowcase
+  \newcommand{\contentroot}{examples/}
+\else
+  \newcommand{\contentroot}{}
+\fi
+
+\begin{document}
+
+% ---------------- Front matter (roman page numbers, unnumbered chapters)
+\input{frontmatter/titlepage}
+
+\frontmatter
+\pagestyle{ipr}
+\input{frontmatter/certificate}
+\input{frontmatter/declaration}
+\input{\contentroot frontmatter/abstract}
+\input{\contentroot frontmatter/acknowledgements}
+
+\tableofcontents
+\listoffigures
+\listoftables
+\input{frontmatter/abbreviations}
+
+% ---------------- Main matter (arabic page numbers, numbered chapters)
+\mainmatter
+\input{\contentroot chapters/01_introduction}
+\input{\contentroot chapters/02_background}
+\input{\contentroot chapters/03_methodology}
+\input{\contentroot chapters/04_results}
+\input{\contentroot chapters/05_conclusion}
+
+% ---------------- Appendices (chapters lettered A, B, ...)
+\appendix
+\input{\contentroot appendices/A_hyperparameters}
+
+% ---------------- Back matter (unnumbered chapters)
+\backmatter
+\printbibliography[heading=bibintoc, title={References}]
+
+\end{document}

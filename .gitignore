@@ -1,0 +1,28 @@
+# LaTeX build output
+build/
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.out
+*.bbl
+*.bcf
+*.blg
+*-blx.bib
+*.run.xml
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# Generated PDFs (PDF figures in figures/ are still tracked)
+/*/main.pdf
+/*/handout.pdf
+/*/showcase.pdf
+/*/print.pdf
+
+# macOS
+.DS_Store

@@ -1,0 +1,102 @@
+% ===============================================================
+%  IPR brand -- shared by the slide and report templates
+%
+%  Loaded with  \input{../common/ipr-brand}  from each template's
+%  preamble (after \usetheme in beamer). Change colours, fonts, logos
+%  or accents here and both templates follow.
+%
+%  Requires LuaLaTeX (fontspec / unicode-math / HarfBuzz).
+% ===============================================================
+
+% ---------------------------------------------------------------
+% Colours (sampled from logos/ipr_header.png)
+% ---------------------------------------------------------------
+\definecolor{iprblue}{HTML}{0056A5}     % "Institute for Plasma Research" text
+\definecolor{iprdarkblue}{HTML}{004B9A} % logo "R"
+\definecolor{iprorange}{HTML}{F07C20}   % sun rays -- lines, bullets, bars ONLY
+\definecolor{iprorangetext}{HTML}{B85A00} % orange for TEXT (4.7:1 on white;
+                                        % bright orange is only 2.8:1)
+\definecolor{iprpeach}{HTML}{FEEADA}    % header background (gradient start)
+\definecolor{iprdark}{HTML}{0B1F3A}     % body text
+\colorlet{iprlight}{iprpeach!60!white}  % box backgrounds
+
+% ---------------------------------------------------------------
+% Fonts: Fira Sans (Book weight) / Fira Mono / Fira Math
+% ---------------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmainfont{Fira Sans Book}[
+  BoldFont       = {Fira Sans SemiBold},
+  ItalicFont     = {Fira Sans Book Italic},
+  BoldItalicFont = {Fira Sans SemiBold Italic}]
+\setsansfont{Fira Sans Book}[
+  BoldFont       = {Fira Sans SemiBold},
+  ItalicFont     = {Fira Sans Book Italic},
+  BoldItalicFont = {Fira Sans SemiBold Italic}]
+\setmonofont{Fira Mono}[Scale=MatchLowercase]
+\setmathfont{Fira Math}
+\newfontfamily\lightfont{Fira Sans Light}
+
+% Hindi: first available of Kohinoor Devanagari (macOS), Noto Sans
+% Devanagari (common on Linux/Windows), NewCM Devanagari (ships with
+% TeX Live, so always present -- also on Overleaf).
+\IfFontExistsTF{Kohinoor Devanagari}{%
+  \newfontfamily\hindifont{Kohinoor Devanagari}[Script=Devanagari, Renderer=HarfBuzz]}{%
+\IfFontExistsTF{Noto Sans Devanagari}{%
+  \newfontfamily\hindifont{Noto Sans Devanagari}[Script=Devanagari, Renderer=HarfBuzz]}{%
+  \newfontfamily\hindifont{NewCM10Devanagari-Regular.otf}[Script=Devanagari, Renderer=HarfBuzz]}}
+
+% ---------------------------------------------------------------
+% Graphics, tables, numbers, plots
+% ---------------------------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{figures/}{../common/logos/}}
+\usepackage{booktabs}
+\usepackage{siunitx}
+% Numbers in Fira Sans with fixed-width digits, so S-columns align
+\sisetup{mode=text, text-font-command=\addfontfeatures{Numbers={Monospaced}}}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{
+  compat=1.18,
+  every axis/.append style={
+    font=\small, axis line style={iprdark!60}, tick style={iprdark!60},
+    grid style={iprdark!12}, legend style={draw=none, fill=none},
+  },
+  cycle list={
+    {iprblue, thick},
+    {iprorange, thick},
+    {iprdarkblue, thick, dashed},
+    {iprorangetext, thick, dotted},
+  },
+}
+
+% ---------------------------------------------------------------
+% Accents
+% ---------------------------------------------------------------
+% Orange and blue mix to grey, so the accents use solid colour segments
+% joined by a short blend instead of one long blend.
+% (TikZ maps the 25--75bp part of a declared shading onto the shape.)
+%
+% iprrule: orange lead segment (~1/4), then blue -- title/chapter rules
+\pgfdeclarehorizontalshading{iprrule}{100bp}{%
+  color(0bp)=(iprorange); color(37bp)=(iprorange);
+  color(41bp)=(iprblue); color(100bp)=(iprblue)}
+% iprtitlebar: blue with an orange end segment -- frame-title bar, page header
+\pgfdeclarehorizontalshading{iprtitlebar}{100bp}{%
+  color(0bp)=(iprblue); color(63bp)=(iprblue);
+  color(67bp)=(iprorange); color(100bp)=(iprorange)}
+
+% \iprgradientrule[thickness]{width}
+\newcommand{\iprgradientrule}[2][1.2pt]{%
+  \par\noindent
+  \tikz\shade[shading=iprrule] (0,0) rectangle (#2,#1);%
+  \par}
+
+% \iprinstitutename{<size>}: Hindi (orange) + English (blue) name lockup,
+% right-aligned, as in ipr_header.png
+\newcommand{\iprinstitutename}[1]{%
+  \begin{tabular}{@{}r@{}}
+    {\hindifont\color{iprorange}#1प्लाज़्मा अनुसंधान संस्थान}\\[0.15em]
+    {\color{iprblue}#1Institute for \textbf{Plasma Research}}
+  \end{tabular}}

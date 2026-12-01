@@ -1,0 +1,54 @@
+\chapter{Background}
+\label{ch:background}
+
+\section{Magnetic confinement}
+
+\lipsum[7][1-5]
+
+The Lawson criterion sets the ignition threshold through the triple product
+\begin{equation}
+  n\,T\,\tau_E \;\geq\; \SI{3e21}{\kilo\electronvolt\second\per\cubic\metre}.
+  \label{eq:lawson}
+\end{equation}
+
+\section{Plasma equilibrium}
+
+Axisymmetric equilibria satisfy the Grad--Shafranov equation
+\begin{equation}
+  \Delta^{*}\psi
+    = -\mu_0 R^2 \frac{\mathrm{d}p}{\mathrm{d}\psi}
+      - F \frac{\mathrm{d}F}{\mathrm{d}\psi},
+  \qquad
+  \Delta^{*} \equiv R\,\frac{\partial}{\partial R}\!\left(\frac{1}{R}\frac{\partial}{\partial R}\right)
+    + \frac{\partial^2}{\partial Z^2},
+  \label{eq:gs}
+\end{equation}
+where $\psi(R,Z)$ is the poloidal magnetic flux, $p(\psi)$ the plasma pressure
+and $F(\psi) = R B_\phi$ the poloidal current function.
+
+\begin{definition}{Safety factor}{q}
+  The safety factor of a flux surface $\psi$ is
+  \[
+    q(\psi) = \frac{1}{2\pi} \oint \frac{B_\phi}{R\,B_p}\,\mathrm{d}\ell .
+  \]
+\end{definition}
+
+Definition~\ref{def:q} is used throughout to characterise the reconstructed
+equilibria. \lipsum[8][1-4]
+
+\subsection{Free-boundary solvers}
+
+\lipsum[9][1-6]
+
+\section{Neural networks as surrogates}
+
+A \ac{mlp} with $L$ layers maps an input $\mathbf{x}$ to an
+output through
+\begin{align}
+  \mathbf{h}^{(0)} &= \mathbf{x}, \\
+  \mathbf{h}^{(l)} &= \sigma\!\left(\mathbf{W}^{(l)}\mathbf{h}^{(l-1)} + \mathbf{b}^{(l)}\right),
+    \qquad l = 1,\dots,L-1, \\
+  \hat{\mathbf{y}} &= \mathbf{W}^{(L)}\mathbf{h}^{(L-1)} + \mathbf{b}^{(L)}.
+\end{align}
+
+\lipsum[10][1-5]

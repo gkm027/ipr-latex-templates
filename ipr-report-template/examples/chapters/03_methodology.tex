@@ -1,0 +1,37 @@
+\chapter{Methodology}
+\label{ch:methodology}
+
+\section{Data generation}
+
+A database of \num{50000} equilibria was generated with a free-boundary solver.
+\lipsum[11][1-5]
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{example-image-a}
+  \caption{Placeholder for the data-generation workflow.}
+  \label{fig:workflow}
+\end{figure}
+
+\section{Model architecture}
+
+\lipsum[12][1-4]
+
+\begin{keybox}{Physics-informed loss}
+  The network parameters $\theta$ are trained by minimising
+  \[
+    \mathcal{L}(\theta)
+      = \frac{1}{N}\sum_{i=1}^{N}\bigl\lVert \psi_i - \hat{\psi}_\theta(\mathbf{x}_i) \bigr\rVert_2^2
+      + \lambda\, \mathcal{L}_\text{GS},
+  \]
+  where $\mathcal{L}_\text{GS}$ penalises violations of Eq.~\eqref{eq:gs}.
+\end{keybox}
+
+\section{Training}
+
+\lipsum[13][1-6]
+
+\begin{alertbox}{Key challenge}
+  Equilibria near operational limits are rare in the training data, so the
+  surrogate must extrapolate with care. \lipsum[14][1-2]
+\end{alertbox}

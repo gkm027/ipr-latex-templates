@@ -1,0 +1,55 @@
+% !TEX program = lualatex
+% Builds:  make            -> main.pdf      (your slides, from sections/)
+%          make handout    -> handout.pdf   (4 slides per page, for printing)
+%          make showcase   -> showcase.pdf  (example slides, from examples/)
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\input{styles/preamble}
+
+% ---------------------------------------------------------------
+% Title information
+% ---------------------------------------------------------------
+\title[ITER Internship]{Neural Surrogate Model for ITER}
+\subtitle{6-Months Internship Presentation}
+\author[A. Author]{\texorpdfstring{%
+  Firstname Lastname\\[0.2em]
+  {\footnotesize\href{mailto:firstname.lastname@ipr.res.in}{\textcolor{iprblue}{\texttt{firstname.lastname@ipr.res.in}}}}%
+}{Firstname Lastname}}
+\institute[IPR]{%
+  \textcolor{iprblue}{Supervisors:} Dr.~Supervisor One (IPR),
+  Dr.~Supervisor Two (ITER Organization)\\[0.2em]
+  Gandhinagar, India}
+\date{\today}
+
+% Slide content: sections/ (yours) or examples/ (showcase build)
+\ifdefined\iprshowcase
+  \newcommand{\contentdir}{examples}
+\else
+  \newcommand{\contentdir}{sections}
+\fi
+
+\begin{document}
+
+{
+  \setbeamertemplate{background}[iprtitle]  % gradient + DAE/HBNI/ITER logos
+  \vfuzz=100pt % metropolis' title layout is overfull by design; silence it here only
+  \begin{frame}[plain]  % counted as slide 1 (number not shown: plain frame)
+    \titlepage
+  \end{frame}
+}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\input{\contentdir/01_introduction}
+\input{\contentdir/02_methodology}
+\input{\contentdir/03_results}
+\input{\contentdir/04_conclusion}
+
+\appendix
+\begin{frame}[allowframebreaks]{References}
+  \printbibliography[heading=none]
+\end{frame}
+
+\end{document}
