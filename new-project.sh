@@ -33,6 +33,7 @@ rsync -a --exclude build/ --exclude '/*.pdf' --exclude .DS_Store \
 cp "$HERE/common/ipr-brand.tex" "$DEST/styles/ipr-brand.tex"
 mkdir -p "$DEST/figures/logos"
 cp "$HERE"/common/logos/* "$DEST/figures/logos/"
+cp "$HERE/LICENSE" "$DEST/LICENSE-template"   # MIT notice + logo exclusion
 
 # 3. Point paths at the local copies
 sed -i '' \

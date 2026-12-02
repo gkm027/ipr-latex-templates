@@ -1,0 +1,47 @@
+MIT License
+
+Copyright (c) 2026 gkm027
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Exclusion: logos and institutional marks
+-------------------------------------------------------------------------------
+
+The MIT License above does NOT apply to the files in common/logos/ or to the
+names and marks they show. These remain the property of their respective
+owners:
+
+  ipr_logo.png, ipr_header.png   Institute for Plasma Research (IPR)
+  dae.png, dae.svg               Department of Atomic Energy (DAE),
+                                 Government of India
+  hbni_logo.png                  Homi Bhabha National Institute (HBNI)
+  II_logo.png, II_logo.svg       ITER-India
+  iter_logo.png                  ITER Organization
+
+They are included only so that the templates build as intended. No rights to
+use them are granted by this license, and their inclusion does not imply
+endorsement by any of these organisations. Anyone using the templates is
+responsible for making sure their use of these logos is permitted, for
+example by their institute's branding rules.
+
+The same applies to the institute name block (the English and Hindi name of
+the Institute for Plasma Research) produced by \iprinstitutename in
+common/ipr-brand.tex: the code is MIT-licensed, the name and its styling as a
+mark are not.
