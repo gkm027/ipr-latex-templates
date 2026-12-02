@@ -11,6 +11,28 @@ HBNI, ITER-India and ITER logos.
 
 Both are built with LuaLaTeX.
 
+## Preview
+
+Pages from the showcase builds (`make showcase`). Regenerate these images with `make previews`.
+
+**Slides**
+
+<p>
+  <img src="docs/preview/slides-title.png" width="49%" alt="Title slide">
+  <img src="docs/preview/slides-section.png" width="49%" alt="Section divider slide">
+  <img src="docs/preview/slides-blocks.png" width="49%" alt="Slide with equations and coloured blocks">
+  <img src="docs/preview/slides-chart.png" width="49%" alt="Slide with a pgfplots chart">
+</p>
+
+**Report**
+
+<p>
+  <img src="docs/preview/report-title.png" width="24%" alt="Report title page">
+  <img src="docs/preview/report-chapter.png" width="24%" alt="Chapter opening page">
+  <img src="docs/preview/report-definition.png" width="24%" alt="Page with a numbered definition box">
+  <img src="docs/preview/report-chart.png" width="24%" alt="Page with a results chart">
+</p>
+
 ## Requirements
 
 - A recent **TeX Live** or **MacTeX** (2023 or newer) with `lualatex` and `latexmk`.
@@ -93,6 +115,7 @@ ipr-report-template/
   bib/references.bib     your references
   styles/preamble.tex    layout and styles (no need to edit)
   examples/              content for the showcase build
+docs/preview/            README preview images (make previews)
 new-project.sh           used by make new-report / make new-slides
 ```
 
