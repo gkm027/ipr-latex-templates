@@ -5,11 +5,14 @@
 #   make showcase   example slides + example report
 #   make handout    printable slide handout
 #   make print      printer version of the report
+#   make print-bw   black-and-white versions (report print + slide handout)
 #   make clean      remove build folders
+#   make new-report DEST=~/Latex/my-report   standalone report repo
+#   make new-slides DEST=~/Latex/my-talk     standalone slides repo
 SLIDES := ipr-beamer-template
 REPORT := ipr-report-template
 
-.PHONY: all slides report showcase handout print clean distclean
+.PHONY: all slides report showcase handout print print-bw clean distclean new-report new-slides
 
 all: slides report
 
@@ -28,6 +31,14 @@ handout:
 
 print:
 	$(MAKE) -C $(REPORT) print
+
+print-bw:
+	$(MAKE) -C $(REPORT) print-bw
+	$(MAKE) -C $(SLIDES) print-bw
+
+new-report new-slides:
+	@test -n "$(DEST)" || { echo "usage: make $@ DEST=path"; exit 1; }
+	./new-project.sh $(@:new-%=%) "$(DEST)"
 
 clean:
 	$(MAKE) -C $(SLIDES) clean

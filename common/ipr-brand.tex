@@ -36,6 +36,9 @@
 \setmonofont{Fira Mono}[Scale=MatchLowercase]
 \setmathfont{Fira Math}
 \newfontfamily\lightfont{Fira Sans Light}
+% Brand sans (fixed, even if a document changes its main fonts) -- used for
+% the institute name lockup so it always matches the IPR header
+\newfontfamily\iprbrandfont{Fira Sans Book}[BoldFont = {Fira Sans SemiBold}]
 
 % Hindi: first available of Kohinoor Devanagari (macOS), Noto Sans
 % Devanagari (common on Linux/Windows), NewCM Devanagari (ships with
@@ -78,10 +81,11 @@
 % joined by a short blend instead of one long blend.
 % (TikZ maps the 25--75bp part of a declared shading onto the shape.)
 %
-% iprrule: orange lead segment (~1/4), then blue -- title/chapter rules
+% iprrule: orange left half, short blend at the middle, blue right half
+% -- title/chapter rules
 \pgfdeclarehorizontalshading{iprrule}{100bp}{%
-  color(0bp)=(iprorange); color(37bp)=(iprorange);
-  color(41bp)=(iprblue); color(100bp)=(iprblue)}
+  color(0bp)=(iprorange); color(48bp)=(iprorange);
+  color(52bp)=(iprblue); color(100bp)=(iprblue)}
 % iprtitlebar: blue with an orange end segment -- frame-title bar, page header
 \pgfdeclarehorizontalshading{iprtitlebar}{100bp}{%
   color(0bp)=(iprblue); color(63bp)=(iprblue);
@@ -98,5 +102,5 @@
 \newcommand{\iprinstitutename}[1]{%
   \begin{tabular}{@{}r@{}}
     {\hindifont\color{iprorange}#1प्लाज़्मा अनुसंधान संस्थान}\\[0.15em]
-    {\color{iprblue}#1Institute for \textbf{Plasma Research}}
+    {\iprbrandfont\color{iprblue}#1Institute for \textbf{Plasma Research}}
   \end{tabular}}

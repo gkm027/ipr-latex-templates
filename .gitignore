@@ -23,6 +23,8 @@ build/
 /*/handout.pdf
 /*/showcase.pdf
 /*/print.pdf
+/*/print-bw.pdf
+/*/handout-bw.pdf
 
 # macOS
 .DS_Store

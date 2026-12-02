@@ -109,14 +109,93 @@
   \end{tikzpicture}%
 }
 
-% Section-divider slides: metropolis' default, without the bottom line
+% ---------------------------------------------------------------
+% Section-divider slides: peach gradient + faint oversized IPR logo,
+% big section number, title with accent line, and a "you are here"
+% roadmap of all sections. Everything is drawn by the background
+% template (no remember-picture), so it also works in the handout.
+% ---------------------------------------------------------------
 \makeatletter
+% Section titles for the roadmap, read from the .toc of the previous run
+% (so the roadmap appears from the second LaTeX run on -- latexmk does this)
+\newcount\ipr@nsec
+\newcommand{\ipr@readsections}{%
+  \global\ipr@nsec=0
+  \begingroup
+    \long\def\beamer@sectionintoc##1##2##3##4##5{%
+      \global\advance\ipr@nsec by 1
+      \expandafter\gdef\csname ipr@sec@\the\ipr@nsec\endcsname{##2}}%
+    \long\def\beamer@subsectionintoc##1##2##3##4##5##6{}%
+    \long\def\beamer@subsubsectionintoc##1##2##3##4##5##6##7{}%
+    \makeatletter
+    \InputIfFileExists{\jobname.toc}{}{}%
+  \endgroup}
+\AtBeginDocument{\ipr@readsections}
+\newcommand{\ipr@secnum}{\ifnum\c@section<10 0\fi\the\c@section}
+
+\defbeamertemplate{background}{iprsection}{%
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+    % gradient, as on the title slide
+    \shade[left color=iprpeach, right color=white]
+      (0,0) rectangle (\paperwidth,\paperheight);
+    % faint oversized IPR logo bleeding off the right edge
+    \begin{scope}
+      \clip (0,0) rectangle (\paperwidth,\paperheight);
+      \node[opacity=0.05, inner sep=0pt] at (\paperwidth-1.3cm,0.6\paperheight)
+        {\includegraphics[height=1.15\paperheight]{ipr_logo}};
+    \end{scope}
+    % big faded section number + title + accent line
+    \node[anchor=base west, inner sep=0pt, text=iprorange, opacity=0.3,
+          font=\fontsize{88}{88}\selectfont\lightfont]
+      (num) at (1.1cm,0.42\paperheight) {\ipr@secnum};
+    \node[anchor=base west, inner sep=0pt, text=iprblue,
+          font=\usebeamerfont{section title}]
+      (title) at ([xshift=0.45cm, yshift=0.8cm]num.base east) {\insertsectionhead};
+    \shade[shading=iprrule]
+      ([yshift=-0.3cm]title.base west) rectangle ++(6.5cm,1.2pt);
+    % roadmap: done = orange dot, current = large orange dot, next = blue ring
+    \ifnum\ipr@nsec>0
+      \ifnum\ipr@nsec>1
+        \pgfmathsetlengthmacro\ipr@step{(\paperwidth-2.6cm)/(\the\ipr@nsec-1)}%
+        \def\ipr@xzero{1.3cm}%
+      \else
+        \def\ipr@step{0pt}\def\ipr@xzero{0.5\paperwidth}%
+      \fi
+      \foreach \i in {1,...,\the\ipr@nsec} {
+        \pgfmathsetlengthmacro\ipr@x{\ipr@xzero+(\i-1)*\ipr@step}
+        \ifnum\i<\ipr@nsec
+          \ifnum\i<\c@section \def\ipr@linecol{iprorange}\else\def\ipr@linecol{iprblue!30}\fi
+          \draw[\ipr@linecol, line width=1.2pt]
+            (\ipr@x,1.5cm) -- ++(\ipr@step,0);
+        \fi
+      }
+      \foreach \i in {1,...,\the\ipr@nsec} {
+        \pgfmathsetlengthmacro\ipr@x{\ipr@xzero+(\i-1)*\ipr@step}
+        \ifnum\i<\c@section
+          \fill[iprorange] (\ipr@x,1.5cm) circle (2.4pt);
+          \node[below=6pt, font=\scriptsize, text=iprdark!60] at (\ipr@x,1.5cm)
+            {\csname ipr@sec@\i\endcsname};
+        \else\ifnum\i=\c@section
+          \fill[iprorange, draw=white, line width=1pt] (\ipr@x,1.5cm) circle (4.2pt);
+          \node[below=6pt, font=\scriptsize\bfseries, text=iprblue] at (\ipr@x,1.5cm)
+            {\csname ipr@sec@\i\endcsname};
+        \else
+          \filldraw[fill=white, draw=iprblue, line width=1pt] (\ipr@x,1.5cm) circle (2.4pt);
+          \node[below=6pt, font=\scriptsize, text=iprdark!60] at (\ipr@x,1.5cm)
+            {\csname ipr@sec@\i\endcsname};
+        \fi\fi
+      }
+    \fi
+  \end{tikzpicture}%
+}
+
 \AtBeginSection{%
   \ifbeamer@inframe
     \sectionpage
   \else
-    {\setbeamertemplate{background}{}%
-     \frame[plain,c,noframenumbering]{\sectionpage}}%
+    {\setbeamertemplate{background}[iprsection]%
+     \frame<handout:0>[plain,noframenumbering]{\null}}% <handout:0>: not in handouts
   \fi
 }
 \makeatother
@@ -147,7 +226,8 @@
       (0,0) rectangle (\paperwidth,\paperheight);
     \node[anchor=south west, inner sep=0pt] at (0.6cm,0.4cm)
       {\includegraphics[height=0.95cm]{dae}\hspace{0.3cm}%
-       \includegraphics[height=0.95cm]{hbni_logo}};
+       \includegraphics[height=0.95cm]{hbni_logo}\hspace{0.3cm}%
+       \includegraphics[height=0.95cm]{II_logo}};
     \node[anchor=south east, inner sep=0pt] at (\paperwidth-0.6cm,0.4cm)
       {\includegraphics[height=0.95cm]{iter_logo}};
   \end{tikzpicture}%
