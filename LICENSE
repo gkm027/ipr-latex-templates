@@ -41,6 +41,15 @@ endorsement by any of these organisations. Anyone using the templates is
 responsible for making sure their use of these logos is permitted, for
 example by their institute's branding rules.
 
+The same applies to the tokamak illustration used on the "iter" report
+cover, ipr-report-template/figures/cover/tokamak-assembly.png, which is
+(c) ITER Organization and is credited on the cover, and to the Wendelstein
+7-X render used on the "w7x" cover, ipr-report-template/figures/cover/w7x.png,
+which is (c) Max Planck Institute for Plasma Physics and is credited on
+that cover, and to the IPR logo line art used on the "ipr" cover,
+ipr-report-template/figures/cover/ipr-logo-lineart.png, which is (c)
+Institute for Plasma Research like the logo itself.
+
 The same applies to the institute name block (the English and Hindi name of
 the Institute for Plasma Research) produced by \iprinstitutename in
 common/ipr-brand.tex: the code is MIT-licensed, the name and its styling as a

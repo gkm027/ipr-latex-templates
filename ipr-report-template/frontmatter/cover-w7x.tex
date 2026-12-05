@@ -1,0 +1,29 @@
+% ---------------------------------------------------------------
+% Cover "w7x": cutaway render of the Wendelstein 7-X stellarator
+% (figures/cover/w7x.png, transparent background) on the night-blue
+% background, with a cool blue glow matching its plasma and faint orbits
+% around it. Sized to fit between the title and the footer; the credit
+% sits bottom right, above the footer.
+% Frame (background, title, footer): styles/cover.tex
+% ---------------------------------------------------------------
+\iprcover{%
+  % Render: 972 x 740 px image (aspect 0.761), up to 160 mm wide
+  \pgfmathsetmacro{\imgw}{min(160, (\covertop-50)/0.761)}
+  \pgfmathsetmacro{\imgh}{0.761*\imgw}
+  \pgfmathsetmacro{\imgy}{(\covertop+48)/2}
+
+  % Faint orbits and a cool glow behind the machine
+  \foreach \k in {0.62,0.78,...,1.4}
+    \draw[white, opacity=0.06, line width=0.3pt]
+      (105,\imgy) ellipse[x radius=\k*\imgw, y radius=0.55*\k*\imgh];
+  \fill[iprblue!60!white, path fading=iprcoverglow, opacity=0.55]
+    (105,\imgy) ellipse[x radius=0.62*\imgw, y radius=0.6*\imgh];
+
+  \node[inner sep=0pt] at (105,\imgy)
+    {\includegraphics[width=\imgw mm]{cover/w7x}};
+
+  % Credit for the render, bottom right above the footer
+  \node[anchor=south east, inner sep=0pt, text=white, opacity=0.55] at (200,42)
+    {\iprbrandfont\fontsize{6.5pt}{8pt}\selectfont
+     Wendelstein 7-X \textcopyright\ Max Planck Institute for Plasma Physics};
+}

@@ -45,10 +45,16 @@ previews: showcase
 	$(PNG) -r150 -dFirstPage=3  -dLastPage=3  -sOutputFile=docs/preview/slides-section.png    $(SLIDES)/showcase.pdf
 	$(PNG) -r150 -dFirstPage=9  -dLastPage=9  -sOutputFile=docs/preview/slides-blocks.png     $(SLIDES)/showcase.pdf
 	$(PNG) -r150 -dFirstPage=12 -dLastPage=12 -sOutputFile=docs/preview/slides-chart.png      $(SLIDES)/showcase.pdf
-	$(PNG) -r100 -dFirstPage=1  -dLastPage=1  -sOutputFile=docs/preview/report-title.png      $(REPORT)/showcase.pdf
-	$(PNG) -r100 -dFirstPage=19 -dLastPage=19 -sOutputFile=docs/preview/report-chapter.png    $(REPORT)/showcase.pdf
-	$(PNG) -r100 -dFirstPage=21 -dLastPage=21 -sOutputFile=docs/preview/report-definition.png $(REPORT)/showcase.pdf
-	$(PNG) -r100 -dFirstPage=25 -dLastPage=25 -sOutputFile=docs/preview/report-chart.png      $(REPORT)/showcase.pdf
+	for c in iter torus stellarator w7x ipr; do \
+	  (cd $(REPORT) && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=build \
+	    -jobname=showcase-$$c -usepretex="\def\reportcover{$$c}" showcase.tex) && \
+	  $(PNG) -r100 -dFirstPage=1 -dLastPage=1 -sOutputFile=docs/preview/report-cover-$$c.png \
+	    $(REPORT)/build/showcase-$$c.pdf || exit 1; \
+	done
+	$(PNG) -r100 -dFirstPage=3  -dLastPage=3  -sOutputFile=docs/preview/report-title.png      $(REPORT)/showcase.pdf
+	$(PNG) -r100 -dFirstPage=21 -dLastPage=21 -sOutputFile=docs/preview/report-chapter.png    $(REPORT)/showcase.pdf
+	$(PNG) -r100 -dFirstPage=23 -dLastPage=23 -sOutputFile=docs/preview/report-definition.png $(REPORT)/showcase.pdf
+	$(PNG) -r100 -dFirstPage=27 -dLastPage=27 -sOutputFile=docs/preview/report-chart.png      $(REPORT)/showcase.pdf
 
 new-report new-slides:
 	@test -n "$(DEST)" || { echo "usage: make $@ DEST=path"; exit 1; }

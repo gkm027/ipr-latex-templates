@@ -1,0 +1,35 @@
+% ---------------------------------------------------------------
+% Cover "ipr": the IPR logo (sun and R) as white line art
+% (figures/cover/ipr-logo-lineart.png, transparent background) on the
+% night-blue background, with a warm glow behind the R's inner circle and
+% faint rings echoing the logo's arcs. Sized to fit between the title and
+% the footer; the credit sits bottom right, above the footer.
+% Frame (background, title, footer): styles/cover.tex
+% ---------------------------------------------------------------
+\iprcover{%
+  % Logo: 999 x 897 px image (aspect 0.898), up to 150 mm wide
+  \pgfmathsetmacro{\imgw}{min(150, (\covertop-50)/0.898)}
+  \pgfmathsetmacro{\imgh}{0.898*\imgw}
+  \pgfmathsetmacro{\imgy}{(\covertop+48)/2}
+  % Centre of the R's inner circle, relative to the image centre
+  \pgfmathsetmacro{\ringx}{105-0.007*\imgw}
+  \pgfmathsetmacro{\ringy}{\imgy-0.033*\imgh}
+
+  % Faint rings around the logo's centre, then a warm glow
+  \foreach \k in {0.62,0.74,...,1.4}
+    \draw[white, opacity=0.06, line width=0.3pt] (\ringx,\ringy) circle (\k*\imgw/2);
+  \fill[iprorange, path fading=iprcoverglow, opacity=0.35]
+    (\ringx,\ringy) circle (0.55*\imgw);
+  \fill[iprorange, path fading=iprcoverglow, opacity=0.9]
+    (\ringx,\ringy) circle (0.24*\imgw);
+  \fill[iprpeach, path fading=iprcoverglow, opacity=0.9]
+    (\ringx,\ringy) circle (0.09*\imgw);
+
+  \node[inner sep=0pt] at (105,\imgy)
+    {\includegraphics[width=\imgw mm]{cover/ipr-logo-lineart}};
+
+  % Credit, bottom right above the footer
+  \node[anchor=south east, inner sep=0pt, text=white, opacity=0.55] at (200,42)
+    {\iprbrandfont\fontsize{6.5pt}{8pt}\selectfont
+     IPR logo \textcopyright\ Institute for Plasma Research};
+}

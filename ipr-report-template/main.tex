@@ -24,6 +24,11 @@
 \newcommand{\reportinstitute}{Institute for Plasma Research, Gandhinagar, India}
 \newcommand{\reportplace}{Gandhinagar}
 \newcommand{\reportdate}{\today}
+% Cover: iter (ITER tokamak assembly drawing on a blueprint grid), torus or
+% stellarator (shaded 3D plasma), w7x (Wendelstein 7-X render), ipr (IPR
+% logo line art);
+% \providecommand{\reportcover}{} for none
+\providecommand{\reportcover}{iter}
 
 \input{styles/preamble}
 \input{frontmatter/acronyms}
@@ -38,6 +43,7 @@
 \begin{document}
 
 % ---------------- Front matter (roman page numbers, unnumbered chapters)
+\ifx\reportcover\empty\else\input{frontmatter/cover-\reportcover}\fi
 \input{frontmatter/titlepage}
 
 \frontmatter

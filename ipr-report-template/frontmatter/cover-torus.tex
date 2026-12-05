@@ -1,0 +1,23 @@
+% ---------------------------------------------------------------
+% Cover "torus": a shaded 3D plasma torus (figures/cover/torus.pdf,
+% converted from torus.svg with tools/svg-polygons-to-pdf.py) glowing on
+% the night-blue background, with faint orbits around it. The torus is
+% sized to fit between the title and the footer.
+% Frame (background, title, footer): styles/cover.tex
+% ---------------------------------------------------------------
+\iprcover{%
+  % Torus: 1268 x 922 pt image (aspect 0.727), up to 150 mm wide
+  \pgfmathsetmacro{\imgw}{min(150, (\covertop-46)/0.727)}
+  \pgfmathsetmacro{\imgh}{0.727*\imgw}
+  \pgfmathsetmacro{\imgy}{(\covertop+44)/2}
+
+  % Faint orbits and a warm glow behind the torus
+  \foreach \k in {0.62,0.78,...,1.4}
+    \draw[white, opacity=0.06, line width=0.3pt]
+      (105,\imgy) ellipse[x radius=\k*\imgw, y radius=0.62*\k*\imgh];
+  \fill[iprorange, path fading=iprcoverglow, opacity=0.45]
+    (105,\imgy) ellipse[x radius=0.62*\imgw, y radius=0.58*\imgh];
+
+  \node[inner sep=0pt] at (105,\imgy)
+    {\includegraphics[width=\imgw mm]{cover/torus}};
+}

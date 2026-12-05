@@ -1,0 +1,23 @@
+% ---------------------------------------------------------------
+% Cover "stellarator": a shaded 3D stellarator plasma boundary
+% (figures/cover/stellarator.pdf, converted from stellarator.svg with
+% tools/svg-polygons-to-pdf.py) glowing on the night-blue background, with
+% faint orbits around it. Sized to fit between the title and the footer.
+% Frame (background, title, footer): styles/cover.tex
+% ---------------------------------------------------------------
+\iprcover{%
+  % Stellarator: 1343 x 847 pt image (aspect 0.631), up to 150 mm wide
+  \pgfmathsetmacro{\imgw}{min(150, (\covertop-46)/0.631)}
+  \pgfmathsetmacro{\imgh}{0.631*\imgw}
+  \pgfmathsetmacro{\imgy}{(\covertop+44)/2}
+
+  % Faint orbits and a warm glow behind the plasma
+  \foreach \k in {0.62,0.78,...,1.4}
+    \draw[white, opacity=0.06, line width=0.3pt]
+      (105,\imgy) ellipse[x radius=\k*\imgw, y radius=0.62*\k*\imgh];
+  \fill[iprorange, path fading=iprcoverglow, opacity=0.45]
+    (105,\imgy) ellipse[x radius=0.62*\imgw, y radius=0.6*\imgh];
+
+  \node[inner sep=0pt] at (105,\imgy)
+    {\includegraphics[width=\imgw mm]{cover/stellarator}};
+}

@@ -1,0 +1,90 @@
+% ---------------------------------------------------------------
+% Cover frame used by frontmatter/cover-*.tex (chosen by \reportcover)
+%   night-blue full-bleed page, title block top left, white footer band
+%   with logos; on the back (two-sided only, so the title page stays a
+%   right-hand page) a short notice on the logos' licence.
+%   Left out of the print version (make print).
+%
+% \iprcover{<tikz code>} draws the cover; <tikz code> is the artwork, in
+% mm from the lower-left page corner (x=1mm, y=1mm). It is drawn over the
+% background and under the footer and title. The artwork may use:
+%   \covertop      highest y (mm) it may reach without touching the title
+%   iprcoverglow   a radial fading for soft glows
+% ---------------------------------------------------------------
+\tikzfading[name=iprcoverglow, inner color=transparent!45, outer color=transparent!100]
+
+% Where the template comes from (named on the back of the cover)
+\newcommand{\iprtemplateurl}{https://github.com/gkm027/ipr-latex-templates}
+
+\makeatletter
+\newsavebox{\iprcoverbox}
+\newcommand{\iprcover}[1]{%
+  \ifiprprint\else
+  \begin{titlepage}
+    \iprbottomlinefalse
+    % Title block: subtitle, title, rule, author, period
+    \sbox{\iprcoverbox}{\parbox[t]{170mm}{\raggedright
+      \hyphenpenalty=10000 \exhyphenpenalty=10000
+      {\iprbrandfont\color{iprorange}\large
+       \addfontfeatures{LetterSpace=10}\MakeUppercase{\reportsubtitle}\par}
+      \vspace{0.9em}
+      {\lightfont\color{white}\fontsize{34pt}{41pt}\selectfont
+       \reporttitle\par}
+      \vspace{1.3em}
+      \iprgradientrule[1.6pt]{60mm}
+      \vspace{1.4em}
+      {\iprbrandfont\color{white}\Large\reportauthor\par}
+      \vspace{0.4em}
+      {\iprbrandfont\color{white!70!iprblue}\small\reportperiod\par}}}%
+    \pgfmathsetmacro{\coverh}{(\the\dimexpr\ht\iprcoverbox+\dp\iprcoverbox\relax)/1mm}%
+    \pgfmathsetmacro{\covertop}{271-\coverh-6}%
+    \AddToShipoutPictureBG*{%
+      \AtPageLowerLeft{%
+        \begin{tikzpicture}[x=1mm, y=1mm]
+          \useasboundingbox (0,0) rectangle (210,297);
+          \clip (0,0) rectangle (210,297);
+          \shade[top color=iprdark, bottom color=iprdarkblue!45!iprdark]
+            (0,0) rectangle (210,297);
+
+          #1
+
+          % Footer band with logos
+          \fill[white] (0,0) rectangle (210,38);
+          \shade[shading=iprrule] (0,38) rectangle (210,39.4);
+          \node[anchor=west, inner sep=0pt] at (20,19)
+            {$\vcenter{\hbox{\includegraphics[height=20mm]{ipr_logo}}}$%
+             \hspace{4mm}%
+             $\vcenter{\hbox{\iprinstitutename{\normalsize}}}$};
+          \node[anchor=east, inner sep=0pt] at (190,19)
+            {\includegraphics[height=10mm]{dae}\hspace{3.5mm}%
+             \includegraphics[height=10mm]{hbni_logo}\hspace{3.5mm}%
+             \includegraphics[height=10mm]{II_logo}\hspace{3.5mm}%
+             \includegraphics[height=10mm]{iter_logo}};
+
+          % Title block
+          \node[anchor=north west, inner sep=0pt] at (20,271) {\usebox{\iprcoverbox}};
+        \end{tikzpicture}}}%
+    \null
+  \end{titlepage}
+  % Back of the cover (two-sided only, so the title page stays a right-hand
+  % page): empty except, at the foot, a note of where the template comes
+  % from and the logo notice
+  % (a plain page: a titlepage would start with \cleardoublepage)
+  \if@twoside
+    \begingroup
+      \iprbottomlinefalse
+      \thispagestyle{empty}%
+      \null\vfill
+      \begin{flushleft}\footnotesize\color{iprdark!70}
+        Typeset with the IPR \LaTeX\ templates:
+        \href{\iprtemplateurl}{\texttt{\iprtemplateurl}}\par
+        \medskip
+        Logos and names of IPR, DAE, HBNI, ITER-India and ITER are the
+        property of their respective owners and are not covered by the
+        template's MIT License.
+      \end{flushleft}
+      \clearpage
+    \endgroup
+  \fi
+  \fi}
+\makeatother

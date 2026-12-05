@@ -1,0 +1,57 @@
+% ---------------------------------------------------------------
+% Cover "iter": blueprint. The cutaway line drawing of a tokamak
+% assembly (figures/cover/tokamak-assembly.png, transparent background)
+% on a night-blue drafting grid, with a soft orange glow inside the
+% vessel where the plasma sits. The drawing is sized to fit between the
+% title and the footer. To use another drawing, replace that file with
+% any white-line image on a transparent background.
+% Frame (background, title, footer): styles/cover.tex
+% ---------------------------------------------------------------
+% Colour of the drawing's lines
+\colorlet{coverlinecolor}{white}
+% The drawing is used as a mask (white lines = opaque), so the lines can be
+% painted in any colour; the image itself stays white. The mask is cropped
+% to the drawing (the middle 198 mm of the 270 mm wide image), so it stays
+% on the page: Apple's PDF renderer (Preview) cuts off a mask that runs
+% past the page edge.
+\begin{tikzfadingfrompicture}[name=iprtokamakmask]
+  \fill[transparent!100] (-99mm,-95.46mm) rectangle (99mm,95.46mm);
+  \clip (-99mm,-95.46mm) rectangle (99mm,95.46mm);
+  \node[inner sep=0pt] at (0,0)
+    {\includegraphics[width=270mm]{cover/tokamak-assembly}};
+\end{tikzfadingfrompicture}
+\iprcover{%
+  % Drafting grid: fine 5 mm lines, stronger every 25 mm
+  \draw[iprblue!50!white, opacity=0.06, line width=0.2pt, step=5]
+    (0,0) grid (210,297);
+  \draw[iprblue!50!white, opacity=0.12, line width=0.3pt, step=25]
+    (0,0) grid (210,297);
+
+  % Drawing: the image is A4 landscape (aspect 0.707) and the assembly
+  % fills about 90% of its height; fit that between footer and title
+  \pgfmathsetmacro{\imgw}{min(270, (\covertop-46)/(0.9*0.7071))}
+  \pgfmathsetmacro{\imgh}{0.7071*\imgw}
+  \pgfmathsetmacro{\imgy}{(\covertop+46)/2}
+
+  % Plasma glow inside the vessel, behind the line drawing: a soft wash,
+  % then the two D-shaped plasma sections either side of the central column
+  \fill[iprorange, path fading=iprcoverglow, opacity=0.7]
+    (105,\imgy-0.05*\imgh) ellipse[x radius=0.30*\imgw, y radius=0.26*\imgh];
+  \foreach \side in {-1,1} {
+    \fill[iprorange, path fading=iprcoverglow]
+      (105+\side*0.085*\imgw,\imgy-0.06*\imgh) ellipse[x radius=0.07*\imgw, y radius=0.15*\imgh];
+    \fill[iprpeach, path fading=iprcoverglow, opacity=0.8]
+      (105+\side*0.085*\imgw,\imgy-0.06*\imgh) ellipse[x radius=0.035*\imgw, y radius=0.08*\imgh];
+  }
+
+  % Lines: painted twice, which firms up their anti-aliased edges
+  \foreach \pass in {1,2}
+    \fill[coverlinecolor, path fading=iprtokamakmask, fit fading=false,
+          fading transform={shift={(105,\imgy)}, scale=\imgw/270}]
+      (105-0.3667*\imgw,\imgy-\imgh/2) rectangle (105+0.3667*\imgw,\imgy+\imgh/2);
+
+  % Credit for the drawing, bottom right above the footer
+  \node[anchor=south east, inner sep=0pt, text=white, opacity=0.55] at (200,42)
+    {\iprbrandfont\fontsize{6.5pt}{8pt}\selectfont
+     ITER Tokamak Assembly \textcopyright\ ITER Organization};
+}
